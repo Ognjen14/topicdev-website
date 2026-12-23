@@ -294,6 +294,8 @@ body.home {
   line-height: 1.2;
 }
 
+.hb-apps li:last-child:nth-child(3n + 1) { grid-column: 1 / -1; }
+
 .hb-apps img,
 .hb-list img {
   width: 34px;
@@ -784,6 +786,55 @@ body.home {
 .home-ready .art:not(.is-in) *,
 .home-ready .featured-art:not(.is-in) * {
   animation-play-state: paused;
+}
+
+.app-card .kb-dial { stroke-dasharray: 1; }
+
+.app-card:hover .kb-dial {
+  animation: kb-dial 0.45s ease-out calc(var(--d, 0) * 1s) both;
+}
+
+@keyframes kb-dial {
+  from { stroke-dashoffset: 1; }
+  to { stroke-dashoffset: 0; }
+}
+
+.app-card .kb-hand { transform-origin: 250px 64px; transform: rotate(312deg); }
+
+.app-card:hover .kb-hand {
+  animation: kb-hand 1.5s ease-out both;
+}
+
+@keyframes kb-hand {
+  from { transform: rotate(-150deg); }
+  to { transform: rotate(312deg); }
+}
+
+/* The seventh card fills a row of its own */
+@media (min-width: 701px) {
+  .app-card.card-dayclock:not([hidden]) {
+    display: grid;
+    grid-column: 1 / -1;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    grid-template-rows: auto auto auto auto 1fr;
+    column-gap: 32px;
+  }
+
+  .card-dayclock .card-art {
+    grid-row: 1 / -1;
+    height: auto;
+    min-height: 260px;
+    margin: -28px 0 -28px -28px;
+    border-right: 1px solid var(--line);
+    border-bottom: 0;
+    border-radius: 21px 0 0 21px;
+  }
+
+  .card-dayclock .card-bars { display: none; }
+  .card-dayclock .card-art ~ * { grid-column: 2; }
+  .card-dayclock .card-art + .card-top { align-items: center; }
+  .card-dayclock .card-art + .card-top .card-icon { margin-top: 0; border: 0; }
+  .card-dayclock .card-art + .card-top .status { margin-bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {

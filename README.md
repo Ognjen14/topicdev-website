@@ -7,7 +7,7 @@ Plain HTML, CSS and a little JavaScript, with no build step. Preview it with `py
 | Path | What it is |
 |---|---|
 | `index.html` | Home: the studio, the featured app (Makimedia), all apps with filters, values, about |
-| `reroll/`, `md-editor/`, `topic-finance/`, `cpp-guide/`, `python-guide/` | One page per app |
+| `reroll/`, `md-editor/`, `dayclock/`, `topic-finance/`, `cpp-guide/`, `python-guide/` | One page per app |
 | `contact.html`, `contact.js` | Contact form, sent through Web3Forms |
 | `privacy.html` | Privacy policy of the website itself |
 | `404.html` | Page for missing addresses; its links start with `/` |

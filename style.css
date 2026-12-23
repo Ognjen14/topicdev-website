@@ -77,6 +77,12 @@ body.app-md-editor {
   --accent-soft: #E6ECFB;
 }
 
+body.app-dayclock {
+  --accent: #0F6CBD;
+  --accent-strong: #0B5394;
+  --accent-soft: #DFEFFC;
+}
+
 body.app-budget {
   --accent: #534AB7;
   --accent-strong: #3C3489;
@@ -115,6 +121,13 @@ body.app-python {
     --accent-strong: #A8C3FA;
     --accent-soft: #1A2440;
     --on-accent: #0B1220;
+  }
+
+  body.app-dayclock {
+    --accent: #4CC2FF;
+    --accent-strong: #8AD8FF;
+    --accent-soft: #0E2C40;
+    --on-accent: #00131F;
   }
 
   body.app-budget {
@@ -932,6 +945,7 @@ section {
 .card-makimedia { --card-accent: #E23434; }
 .card-reroll { --card-accent: #E25149; }
 .card-md-editor { --card-accent: #4F7BE0; }
+.card-dayclock { --card-accent: #1B86D8; }
 .card-budget { --card-accent: #6F66D6; }
 .card-cpp { --card-accent: #3D74C9; }
 .card-python { --card-accent: #D19A12; }
