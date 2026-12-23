@@ -7,9 +7,9 @@ body.tf {
   --text: #1A1A1A;
   --text-2: #6B6966;
   --hint: #B4B2A9;
-  --accent: #534AB7;
-  --accent-strong: #3C3489;
-  --accent-soft: #EEEDFE;
+  --accent: #0A7A50;
+  --accent-strong: #075C3C;
+  --accent-soft: #E1F5EC;
   --on-accent: #FFFFFF;
   --ink: #1A1A1A;
   --on-ink: #F8F7F4;
@@ -17,8 +17,8 @@ body.tf {
   --expense: #D85A30;
   --warning: #C47A0A;
   --glass: #FFFFFF;
-  --blob: #EEEDFE;
-  --shadow: 0 1px 2px rgba(30, 25, 70, 0.05), 0 18px 40px rgba(30, 25, 70, 0.08);
+  --blob: #DFF3E9;
+  --shadow: 0 1px 2px rgba(10, 50, 35, 0.05), 0 18px 40px rgba(10, 50, 35, 0.08);
   color-scheme: light;
 }
 
@@ -32,19 +32,25 @@ body.tf {
     --text: #E9E8E2;
     --text-2: #A09E98;
     --hint: #605F5A;
-    --accent: #8F88E6;
-    --accent-strong: #CECBF6;
-    --accent-soft: #201B4A;
-    --on-accent: #FFFFFF;
+    --accent: #4FE0A0;
+    --accent-strong: #A9F0CF;
+    --accent-soft: #10291F;
+    --on-accent: #06231A;
     --ink: #E9E8E2;
     --on-ink: #0A0A0A;
     --income: #5DCAA5;
     --expense: #E88A66;
     --warning: #E5A63C;
-    --glass: #1B1B22;
-    --blob: #17142F;
+    --glass: #111C18;
+    --blob: #0F2219;
     --shadow: 0 1px 2px rgba(0, 0, 0, 0.5), 0 18px 40px rgba(0, 0, 0, 0.45);
     color-scheme: dark;
+  }
+}
+
+@media (prefers-color-scheme: dark) {
+  .tf .a-inv {
+    filter: none;
   }
 }
 
@@ -89,34 +95,6 @@ body.tf {
   max-width: 700px;
   margin: 0 auto 48px;
   text-align: center;
-}
-
-.screenshots .gallery.phone.pairs {
-  --w: 760px;
-  --ar: 1956 / 2029;
-}
-
-.screenshots .gallery.phone.pairs .thumb {
-  width: 72px;
-}
-
-.screenshots .gallery.tablet.pairs {
-  --w: 1240px;
-  --ar: 2920 / 873;
-}
-
-.screenshots .gallery.tablet.pairs .frame {
-  border: 0;
-}
-
-.screenshots .gallery.tablet.pairs .thumb {
-  width: 120px;
-}
-
-@media (max-width: 640px) {
-  .screenshots .gallery.phone.pairs {
-    --w: 82vw;
-  }
 }
 
 .tf-head p:not(.tf-kicker),
@@ -191,7 +169,11 @@ body.tf {
 .u-fingerprint { --i: url("../assets/apps/budget-tracker/icons/fingerprint.svg"); }
 .u-cloud { --i: url("../assets/apps/budget-tracker/icons/cloud-up.svg"); }
 .u-share { --i: url("../assets/apps/budget-tracker/icons/share.svg"); }
-.u-export { --i: url("../assets/icons/download.svg"); }
+.u-grid { --i: url("../assets/apps/budget-tracker/icons/grid.svg"); }
+.u-account-foreign { --i: url("../assets/apps/budget-tracker/icons/account-foreign.svg"); }
+.u-translate { --i: url("../assets/apps/budget-tracker/icons/translate.svg"); }
+.u-no-ads { --i: url("../assets/apps/budget-tracker/icons/no-ads.svg"); }
+.u-offline { --i: url("../assets/apps/budget-tracker/icons/airplane.svg"); }
 
 .tf .tf-hero {
   padding: 56px 0 80px;
@@ -258,9 +240,7 @@ body.tf {
 .a-line.soft { fill: var(--line); }
 .a-inc { fill: var(--income); }
 .a-exp { fill: var(--expense); }
-.a-ok { fill: var(--income); }
 .a-warn { fill: var(--warning); }
-.a-over { fill: var(--expense); }
 .a-slot { fill: var(--accent-strong); opacity: 0.6; }
 .a-led { fill: #7DCBA8; }
 .a-spark { fill: var(--accent); }
@@ -274,14 +254,39 @@ body.tf {
 .a-handle { fill: none; stroke: var(--accent); stroke-width: 13; stroke-linecap: round; }
 .a-cal rect { fill: var(--line); }
 .a-cal rect.hit { fill: var(--expense); }
-.a-ring { fill: none; stroke: var(--accent); stroke-width: 3; stroke-dasharray: 6 8; }
-.a-note { fill: none; stroke: #FFFFFF; stroke-opacity: 0.6; stroke-width: 2; }
-.a-plus { fill: #FFFFFF; font-size: 22px; font-weight: 700; }
-.a-flow { fill: none; stroke: var(--income); stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 12; }
-.a-limit { fill: none; stroke: var(--text-2); stroke-width: 2.5; stroke-dasharray: 8 7; }
-.a-flag { fill: var(--text-2); }
-.a-flag-t { fill: var(--bg); font-size: 12px; font-weight: 700; }
 .a-axis { fill: none; stroke: var(--line-strong); stroke-width: 2; }
+.a-phone { fill: var(--surface); stroke: var(--line-strong); stroke-width: 5; }
+.a-soft { fill: var(--surface-2); }
+.a-inc.soft,
+.a-exp.soft { opacity: 0.35; }
+.a-pass { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 3; }
+.a-on { fill: var(--accent); }
+.a-on.soft { opacity: 0.5; }
+.a-inv { filter: invert(1); }
+.a-t { fill: var(--text); font-size: 13px; font-weight: 600; }
+.a-t.soft { fill: var(--text-2); font-weight: 400; }
+.a-title { fill: var(--text); font-size: 20px; font-weight: 700; }
+.a-new { fill: var(--surface); stroke: var(--accent); stroke-width: 2.5; stroke-dasharray: 7 6; }
+.a-plus-i { fill: none; stroke: var(--accent); stroke-width: 4; stroke-linecap: round; }
+.a-pick { fill: none; stroke: var(--text); stroke-width: 2.5; }
+.a-touch { fill: var(--text); fill-opacity: 0.22; stroke: var(--text); stroke-width: 2; opacity: 0; }
+.a-rail { fill: none; stroke: var(--surface-2); stroke-width: 9; stroke-linecap: round; }
+.a-rail.thin { stroke-width: 5; }
+.a-month { fill: none; stroke: var(--accent); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 8 200; }
+.a-day { fill: var(--accent); stroke: var(--surface); stroke-width: 3; transform: translateX(28px); }
+.a-fill { fill: none; stroke: var(--income); stroke-width: 9; stroke-linecap: round; stroke-dasharray: var(--from) 200; }
+.fill-1 { --from: 45; --to: 67.5; }
+.fill-2 { --from: 30; --to: 70; }
+.fill-3 { --from: 62.5; --to: 87.5; }
+.a-gauge-rail { fill: none; stroke: var(--surface-2); stroke-width: 15; }
+.a-gauge { fill: none; stroke: var(--accent); stroke-width: 15; stroke-linecap: round; stroke-dasharray: 53 200; }
+.a-left { fill: var(--text); font-size: 25px; font-weight: 700; }
+.a-chip { fill: var(--surface); stroke: var(--expense); stroke-width: 2.5; }
+.a-amt { fill: var(--expense); font-size: 15px; font-weight: 700; }
+.a-inc-chip { fill: var(--accent-soft); }
+.a-inc-t { fill: var(--income); font-size: 14px; font-weight: 700; }
+.left-1, .left-2, .left-3, .now-1, .now-2, .now-3, .buy, .bell, .own, .own-name, .pick, .star { opacity: 0; }
+.now-3 { fill: var(--warning); }
 .a-track { fill: none; stroke: var(--line); stroke-width: 26; }
 .seg { fill: none; stroke-width: 26; stroke-dasharray: var(--v) 100; stroke-dashoffset: var(--o); }
 .a-big-t { fill: var(--text); font-size: 26px; font-weight: 700; }
@@ -289,12 +294,11 @@ body.tf {
 .a-orbit { fill: none; stroke: var(--line-strong); stroke-width: 2; stroke-dasharray: 4 8; }
 .a-globe { fill: var(--accent); }
 .a-meridian { fill: none; stroke: #FFFFFF; stroke-opacity: 0.35; stroke-width: 2.5; }
-.a-tile { fill: #EEEDFE; stroke: var(--accent); stroke-width: 2; }
+.a-tile { fill: #E1F5EC; stroke: var(--accent); stroke-width: 2; }
 
 .liquid,
 .grow,
 .bob,
-.pop,
 .turn,
 .upright {
   transform-box: fill-box;
@@ -405,50 +409,8 @@ body.tf {
   70% { transform: translate(-30px, 50px); }
 }
 
-.spin {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tf-spin 10s linear infinite;
-}
-
 @keyframes tf-spin {
   to { transform: rotate(360deg); }
-}
-
-.pop {
-  transform-origin: center;
-  animation: tf-pop 5s ease-in-out infinite;
-}
-
-@keyframes tf-pop {
-  0%, 8% { opacity: 0; transform: scale(0); }
-  18% { opacity: 1; transform: scale(1.12); }
-  24%, 82% { opacity: 1; transform: scale(1); }
-  92%, 100% { opacity: 0; transform: scale(0.6); }
-}
-
-.swatches circle {
-  transform-box: fill-box;
-  transform-origin: center;
-  animation: tf-swatch 5s ease-in-out infinite;
-}
-
-.swatches circle:first-child {
-  animation-name: tf-swatch-on;
-}
-
-@keyframes tf-swatch-on {
-  0%, 8% { transform: scale(1); }
-  14%, 82% { transform: scale(1.35); }
-}
-
-@keyframes tf-swatch {
-  0%, 100% { transform: scale(1); }
-}
-
-.flow-on .a-flow,
-.a-flow {
-  animation: tf-flow 1.2s linear infinite;
 }
 
 @keyframes tf-flow {
@@ -497,36 +459,241 @@ body.tf {
   animation-play-state: paused;
 }
 
+/* Categories, 10 s: 1 a tap pins Coffee and it moves to the front, 2 a new category gets an icon and a colour. */
+.tile-in,
+.pinned,
+.star,
+.own,
+.own-plus,
+.pick,
+.a-touch,
+.buy,
+.bell {
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.tile-in { animation: tf-tile 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) var(--d, 0s) both; }
+.a-touch { animation: tf-touch-1 10s ease-out infinite; }
+.a-touch.second { animation-name: tf-touch-2; }
+.star { animation: tf-star 10s ease-in-out infinite; }
+.pinned { animation: tf-pin 10s ease-in-out infinite; }
+.shift { animation: tf-shift 10s ease-in-out infinite; }
+.own-plus { animation: tf-own-plus 10s ease-in-out infinite; }
+.own-name { animation: tf-own-name 10s ease-in-out infinite; }
+.own-1 { animation: tf-own-1 10s ease-in-out infinite; }
+.own-2 { animation: tf-own-2 10s ease-in-out infinite; }
+.own-3 { animation: tf-own-3 10s ease-in-out infinite; }
+
+@keyframes tf-tile { from { opacity: 0; transform: scale(0.5); } }
+@keyframes tf-touch-1 {
+  0%, 8% { opacity: 0; transform: scale(1.5); }
+  11% { opacity: 1; transform: scale(1); }
+  15%, 100% { opacity: 0; transform: scale(1.7); }
+}
+@keyframes tf-touch-2 {
+  0%, 38% { opacity: 0; transform: scale(1.5); }
+  41% { opacity: 1; transform: scale(1); }
+  45%, 100% { opacity: 0; transform: scale(1.7); }
+}
+@keyframes tf-star {
+  0%, 11% { opacity: 0; transform: scale(0); }
+  15% { opacity: 1; transform: scale(1.3); }
+  18%, 90% { opacity: 1; transform: scale(1); }
+  94%, 100% { opacity: 0; transform: scale(0); }
+}
+@keyframes tf-pin {
+  0%, 15% { transform: translate(0, 0) scale(1); }
+  19% { transform: translate(0, -6px) scale(1.1); }
+  28% { transform: translate(-306px, -6px) scale(1.1); }
+  32%, 90% { transform: translate(-306px, 0) scale(1); }
+  98%, 100% { transform: translate(0, 0) scale(1); }
+}
+@keyframes tf-shift {
+  0%, 19% { transform: translateX(0); }
+  29%, 90% { transform: translateX(102px); }
+  98%, 100% { transform: translateX(0); }
+}
+@keyframes tf-own-plus {
+  0%, 41% { opacity: 1; }
+  44%, 93% { opacity: 0; }
+  97%, 100% { opacity: 1; }
+}
+@keyframes tf-own-name {
+  0%, 42% { opacity: 0; }
+  45%, 92% { opacity: 1; }
+  95%, 100% { opacity: 0; }
+}
+@keyframes tf-own-1 {
+  0%, 42% { opacity: 0; transform: scale(0.3); }
+  46%, 57% { opacity: 1; transform: scale(1); }
+  59%, 100% { opacity: 0; transform: scale(0.6); }
+}
+@keyframes tf-own-2 {
+  0%, 57% { opacity: 0; transform: scale(0.6); }
+  61%, 72% { opacity: 1; transform: scale(1); }
+  74%, 100% { opacity: 0; transform: scale(0.6); }
+}
+@keyframes tf-own-3 {
+  0%, 72% { opacity: 0; transform: scale(0.6); }
+  76%, 92% { opacity: 1; transform: scale(1); }
+  95%, 100% { opacity: 0; transform: scale(0.3); }
+}
+
+/* Budgets, 10 s: three purchases land at 18, 38 and 58 %; the last one brings its limit over 80 %. */
+.a-day { animation: tf-day 10s linear infinite; }
+.a-month { animation: tf-month 10s linear infinite; }
+.a-gauge { animation: tf-gauge 10s ease-in-out infinite; }
+.fill-1 { animation: tf-fill-1 10s ease-in-out infinite; }
+.fill-2 { animation: tf-fill-2 10s ease-in-out infinite; }
+.fill-3 { animation: tf-fill-3 10s ease-in-out infinite; }
+.buy-1 { --y: -175px; animation: tf-buy-1 10s ease-in infinite; }
+.buy-2 { --y: -221px; animation: tf-buy-2 10s ease-in infinite; }
+.buy-3 { --y: -267px; animation: tf-buy-3 10s ease-in infinite; }
+.was-1 { animation: tf-off-18 10s infinite; }
+.was-2 { animation: tf-off-38 10s infinite; }
+.was-3 { animation: tf-off-58 10s infinite; }
+.now-1 { animation: tf-on-18 10s infinite; }
+.now-2 { animation: tf-on-38 10s infinite; }
+.now-3 { animation: tf-on-58 10s infinite; }
+.left-0 { animation: tf-off-18 10s infinite; }
+.left-1 { animation: tf-between-18 10s infinite; }
+.left-2 { animation: tf-between-38 10s infinite; }
+.left-3 { animation: tf-on-58 10s infinite; }
+.bell { animation: tf-bell 10s ease-in-out infinite; }
+
+@keyframes tf-day {
+  0% { transform: translateX(28px); }
+  90% { transform: translateX(300px); }
+  97%, 100% { transform: translateX(28px); }
+}
+@keyframes tf-month {
+  0% { stroke-dasharray: 8 200; }
+  90% { stroke-dasharray: 85.2 200; }
+  97%, 100% { stroke-dasharray: 8 200; }
+}
+@keyframes tf-gauge {
+  0%, 18% { stroke-dasharray: 53 200; }
+  24%, 38% { stroke-dasharray: 47 200; }
+  44%, 58% { stroke-dasharray: 43 200; }
+  64%, 90% { stroke-dasharray: 40 200; }
+  97%, 100% { stroke-dasharray: 53 200; }
+}
+@keyframes tf-fill-1 {
+  0%, 18% { stroke-dasharray: 45 200; }
+  25%, 90% { stroke-dasharray: 67.5 200; }
+  97%, 100% { stroke-dasharray: 45 200; }
+}
+@keyframes tf-fill-2 {
+  0%, 38% { stroke-dasharray: 30 200; }
+  45%, 90% { stroke-dasharray: 70 200; }
+  97%, 100% { stroke-dasharray: 30 200; }
+}
+@keyframes tf-fill-3 {
+  0%, 58% { stroke: var(--income); stroke-dasharray: 62.5 200; }
+  65%, 90% { stroke: var(--warning); stroke-dasharray: 87.5 200; }
+  97%, 100% { stroke: var(--income); stroke-dasharray: 62.5 200; }
+}
+@keyframes tf-buy-1 {
+  0%, 6% { opacity: 0; transform: translateY(var(--y)) scale(0.4); }
+  9%, 13% { opacity: 1; transform: translateY(var(--y)) scale(1); }
+  18% { opacity: 1; transform: translateY(0) scale(0.8); }
+  20%, 100% { opacity: 0; transform: translateY(0) scale(0.4); }
+}
+@keyframes tf-buy-2 {
+  0%, 26% { opacity: 0; transform: translateY(var(--y)) scale(0.4); }
+  29%, 33% { opacity: 1; transform: translateY(var(--y)) scale(1); }
+  38% { opacity: 1; transform: translateY(0) scale(0.8); }
+  40%, 100% { opacity: 0; transform: translateY(0) scale(0.4); }
+}
+@keyframes tf-buy-3 {
+  0%, 46% { opacity: 0; transform: translateY(var(--y)) scale(0.4); }
+  49%, 53% { opacity: 1; transform: translateY(var(--y)) scale(1); }
+  58% { opacity: 1; transform: translateY(0) scale(0.8); }
+  60%, 100% { opacity: 0; transform: translateY(0) scale(0.4); }
+}
+@keyframes tf-off-18 { 0%, 18% { opacity: 1; } 19%, 93% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes tf-off-38 { 0%, 38% { opacity: 1; } 39%, 93% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes tf-off-58 { 0%, 58% { opacity: 1; } 59%, 93% { opacity: 0; } 94%, 100% { opacity: 1; } }
+@keyframes tf-on-18 { 0%, 18% { opacity: 0; } 19%, 93% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes tf-on-38 { 0%, 38% { opacity: 0; } 39%, 93% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes tf-on-58 { 0%, 58% { opacity: 0; } 59%, 93% { opacity: 1; } 94%, 100% { opacity: 0; } }
+@keyframes tf-between-18 { 0%, 18% { opacity: 0; } 19%, 38% { opacity: 1; } 39%, 100% { opacity: 0; } }
+@keyframes tf-between-38 { 0%, 38% { opacity: 0; } 39%, 58% { opacity: 1; } 59%, 100% { opacity: 0; } }
+@keyframes tf-bell {
+  0%, 62% { opacity: 0; transform: scale(0); }
+  65% { opacity: 1; transform: scale(1.35); }
+  68% { transform: rotate(-18deg); }
+  71% { transform: rotate(16deg); }
+  74% { transform: rotate(-10deg); }
+  77%, 90% { opacity: 1; transform: rotate(0); }
+  94%, 100% { opacity: 0; transform: scale(0); }
+}
+
+.tf-pass {
+  animation: tf-pass 4.5s ease-in-out infinite;
+}
+
+@keyframes tf-pass {
+  0%, 12% { opacity: 0; transform: translate(0, 0) scale(1); }
+  20%, 34% { opacity: 1; transform: translate(0, 0); }
+  60%, 88% { opacity: 1; transform: translate(-234px, 24px); }
+  96%, 100% { opacity: 0; transform: translate(-234px, 24px); }
+}
+
 .tf .tf-facts {
-  padding: 0 0 8px;
+  padding: 0 0 72px;
 }
 
 .tf-facts ul {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 14px;
+  gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .tf-facts li {
-  padding: 20px 22px;
-  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  padding: 18px;
+  border: 1px solid var(--line-strong);
+  border-radius: 24px;
+  background: var(--accent-soft);
+}
+
+.tf-fact-icon {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 56px;
+  height: 56px;
   border-radius: 18px;
-  background: var(--surface);
+  background: var(--c);
+}
+
+.tf-fact-icon .tf-ui {
+  width: 32px;
+  height: 32px;
+  background: #15161A;
 }
 
 .tf-facts strong {
   display: block;
-  color: var(--accent);
+  color: var(--text);
   font-size: 34px;
-  line-height: 1.1;
+  font-variant-numeric: tabular-nums;
+  line-height: 1.05;
 }
 
-.tf-facts span {
+.tf-facts li > div span {
+  display: block;
+  margin-top: 2px;
   color: var(--text-2);
-  font-size: 14.5px;
+  font-size: 15px;
+  line-height: 1.3;
 }
 
 .tf-langs {
@@ -643,8 +810,55 @@ body.tf {
   font-size: 18px;
 }
 
-.tf-plan span {
+.tf-plan ul {
+  display: grid;
+  gap: 6px;
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
   color: var(--text-2);
+}
+
+.tf-plan li {
+  position: relative;
+  padding-left: 18px;
+}
+
+.tf-plan li::before {
+  content: "";
+  position: absolute;
+  top: 0.6em;
+  left: 2px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.tf-pill {
+  display: inline-block;
+  padding: 2px 9px;
+  border-radius: 999px;
+  background: var(--accent-soft);
+  color: var(--accent);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.5;
+  vertical-align: 0.12em;
+  white-space: nowrap;
+}
+
+.tf-video {
+  display: block;
+  width: 100%;
+  max-width: 1040px;
+  height: auto;
+  aspect-ratio: 16 / 9;
+  margin: 0 auto;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: #06100C;
+  box-shadow: var(--shadow);
 }
 
 .tf-optins {
@@ -763,7 +977,17 @@ body.tf {
   }
 
   .tf-facts strong {
-    font-size: 28px;
+    font-size: 26px;
+  }
+
+  .tf-facts ul {
+    gap: 12px;
+  }
+
+  .tf-facts li {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 12px;
   }
 
   .tf-more {

@@ -2761,3 +2761,92 @@ html.lightbox-open {
     animation: none !important;
   }
 }
+
+/* The store pictures: the current phone one in the middle, its neighbours dimmed on both sides. */
+.screenshots .gallery.store .frame {
+  border: 1px solid color-mix(in srgb, var(--text) 16%, transparent);
+  border-radius: 24px;
+}
+
+.screenshots .gallery.store.is-carousel figcaption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.screenshots .gallery.store .thumb {
+  overflow: hidden;
+  border-radius: 8px;
+}
+
+.screenshots .gallery.phone.store {
+  --w: 420px;
+  --ar: 9 / 16;
+  overflow-x: clip;
+}
+
+.screenshots .gallery.phone.store .viewport {
+  overflow: visible;
+}
+
+.screenshots .gallery.phone.store.is-carousel .shot {
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.screenshots .gallery.phone.store .shot[aria-hidden="true"] {
+  opacity: 0.4;
+  transform: scale(0.9);
+}
+
+/* The Windows pictures have the logo in the top corner. */
+.screenshots .gallery.desktop.store .expand {
+  top: auto;
+  bottom: 14px;
+}
+
+.screenshots .gallery.phone.store .expand {
+  padding: 9px;
+}
+
+.screenshots .gallery.phone.store .expand-label {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+}
+
+.screenshots .gallery.phone.store .arrow {
+  z-index: 2;
+}
+
+.screenshots .gallery.phone.store .thumb {
+  width: 48px;
+}
+
+.screenshots .gallery.desktop.store,
+.screenshots .gallery.tablet.store {
+  --w: 1100px;
+  --ar: 16 / 9;
+}
+
+.screenshots .gallery.desktop.store .thumb,
+.screenshots .gallery.tablet.store .thumb {
+  width: 104px;
+}
+
+@media (max-width: 640px) {
+  .screenshots .gallery.store .frame {
+    border-radius: 16px;
+  }
+
+  .screenshots .gallery.phone.store {
+    --w: 72vw;
+  }
+
+  .screenshots .gallery.phone.store .viewport {
+    flex-basis: 72vw;
+  }
+}
